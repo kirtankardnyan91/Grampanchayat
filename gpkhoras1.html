@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="mr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ग्रामपंचायत कार्यालय खोरस</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap");
+      body {
+        font-family: "Noto Sans Devanagari", sans-serif;
+        background-color: #f0f4f8;
+        color: #333;
+      }
+      .container {
+        max-width: 1200px;
+      }
+      .card {
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease-in-out;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+      }
+      .scheme-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .scheme-item:last-child {
+        border-bottom: none;
+      }
+      .member-photo {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #fff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Header Section -->
+    <header class="bg-blue-600 text-white shadow-lg">
+      <div
+        class="container mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center text-center md:text-left"
+      >
+        <div class="flex items-center space-x-4">
+          <!-- <svg
+            xmlns="https://e7.pngegg.com/pngimages/667/799/png-clipart-government-of-india-directorate-of-art-maharashtra-state-book-goa-state-central-library-national-symbols-of-india-white-monochrome-thumbnail.png"
+            class="h-12 w-12 text-blue-300"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg> -->
+          <img
+            src="data:image/png;base64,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"
+            alt=""
+          />
+          <div class="flex flex-col">
+            <h1 class="text-3xl font-bold">ग्रामपंचायत कार्यालय खोरस</h1>
+            <p>तालुका पालम,जिल्हा परभणी</p>
+            <p class="text-xl">महाराष्ट्र शासन</p>
+          </div>
+        </div>
+        <nav class="mt-4 md:mt-0">
+          <ul class="flex flex-wrap justify-center md:justify-end space-x-4">
+            <li>
+              <a
+                href="#about"
+                class="hover:text-blue-200 transition-colors duration-300 text-lg"
+                >आमच्याबद्दल</a
+              >
+            </li>
+            <li>
+              <a
+                href="#officials"
+                class="hover:text-blue-200 transition-colors duration-300 text-lg"
+                >पदाधिकारी</a
+              >
+            </li>
+            <li>
+              <a
+                href="#officials"
+                class="hover:text-blue-200 transition-colors duration-300 text-lg"
+                >दालन</a
+              >
+            </li>
+            <li>
+              <a
+                href="#services"
+                class="hover:text-blue-200 transition-colors duration-300 text-lg"
+                >सेवा</a
+              >
+            </li>
+            <li>
+              <a
+                href="#schemes"
+                class="hover:text-blue-200 transition-colors duration-300 text-lg"
+                >योजना</a
+              >
+            </li>
+            <li>
+              <a
+                href="#contact"
+                class="hover:text-blue-200 transition-colors duration-300 text-lg"
+                >संपर्क</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-6 space-y-12">
+      <!-- Gram Panchayat Details Section -->
+      <section id="about" class="card p-8">
+        <h2 class="text-3xl font-bold text-center text-blue-800 mb-6">
+          ग्रामपंचायतीची माहिती
+        </h2>
+        <div class="prose max-w-none text-gray-700 space-y-4">
+          <p>
+            ग्रामपंचायत ही स्थानिक स्वराज्य संस्थेचा सर्वात महत्त्वाचा घटक आहे,
+            जी गावाच्या विकासासाठी आणि प्रशासनासाठी जबाबदार असते. सरपंच, उपसरपंच
+            आणि सदस्यांच्या सहकार्याने ग्रामपंचायत गावातील नागरिकांच्या गरजा
+            पूर्ण करते आणि त्यांना मूलभूत सुविधा पुरवते.
+          </p>
+          <p>
+            आमच्या ग्रामपंचायतीचा उद्देश गावाचा सर्वांगीण विकास करणे, सार्वजनिक
+            स्वच्छता राखणे, शिक्षण आणि आरोग्य सेवांचा प्रचार करणे, आणि शासनाच्या
+            विविध योजनांचा लाभ प्रत्येक पात्र नागरिकापर्यंत पोहोचवणे हा आहे.
+            आम्ही पारदर्शक आणि कार्यक्षम प्रशासनासाठी कटिबद्ध आहोत.
+          </p>
+          <ul class="list-disc list-inside space-y-2">
+            <li>
+              ग्रामपंचायतीची स्थापना: मुंबई ग्रामपंचायत अधिनियम, १९५८ नुसार
+            </li>
+            <li>कार्यकाळ: ५ वर्षे</li>
+            <li>
+              उद्दिष्ट्ये: ग्रामीण विकास, मूलभूत सोयीसुविधा, आणि सामाजिक न्याय
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Officials Section -->
+      <section id="officials" class="card p-8">
+        <h2 class="text-3xl font-bold text-center text-blue-800 mb-6">
+          ग्रामपंचायतीचे पदाधिकारी
+        </h2>
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-center"
+        >
+          <!-- Sarpanch -->
+          <div class="flex flex-col items-center">
+            <img
+              src="https://placehold.co/150x150/e2e8f0/000?text=Sarpanch"
+              alt="सरपंच"
+              class="member-photo mb-4"
+            />
+            <h3 class="font-bold text-xl text-blue-700">
+              श्री. / श्रीमती. [सरपंचाचे नाव]
+            </h3>
+            <p class="text-gray-600"><strong>सरपंच</strong></p>
+            <p class="text-sm text-gray-500">नेतृत्व आणि प्रशासकीय प्रमुख</p>
+          </div>
+          <!-- Upsarpanch -->
+          <div class="flex flex-col items-center">
+            <img
+              src="https://placehold.co/150x150/e2e8f0/000?text=Upsarpanch"
+              alt="उपसरपंच"
+              class="member-photo mb-4"
+            />
+            <h3 class="font-bold text-xl text-blue-700">
+              श्री. / श्रीमती. [उपसरपंचाचे नाव]
+            </h3>
+            <p class="text-gray-600"><strong>उपसरपंच</strong></p>
+            <p class="text-sm text-gray-500">सहकार्य आणि विकास कार्य</p>
+          </div>
+          <!-- Gram Sevak -->
+          <div class="flex flex-col items-center">
+            <img
+              src="https://placehold.co/150x150/e2e8f0/000?text=Gram+Sevak"
+              alt="ग्रामसेवक"
+              class="member-photo mb-4"
+            />
+            <h3 class="font-bold text-xl text-blue-700">
+              श्री. / श्रीमती. [ग्रामसेवकाचे नाव]
+            </h3>
+            <p class="text-gray-600"><strong>ग्रामसेवक (सचिव)</strong></p>
+            <p class="text-sm text-gray-500">प्रशासकीय कामकाज</p>
+          </div>
+        </div>
+
+        <div class="mt-12 text-center">
+          <h3 class="text-2xl font-bold text-blue-700 mb-4">सदस्य</h3>
+          <div
+            class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"
+          >
+            <div class="flex flex-col items-center">
+              <img
+                src="https://placehold.co/100x100/f0f4f8/000?text=Member+1"
+                alt="सदस्य १"
+                class="member-photo w-24 h-24 mb-2"
+              />
+              <p class="text-sm font-semibold">सदस्य 1</p>
+            </div>
+            <div class="flex flex-col items-center">
+              <img
+                src="https://placehold.co/100x100/f0f4f8/000?text=Member+2"
+                alt="सदस्य २"
+                class="member-photo w-24 h-24 mb-2"
+              />
+              <p class="text-sm font-semibold">सदस्य 2</p>
+            </div>
+            <div class="flex flex-col items-center">
+              <img
+                src="https://placehold.co/100x100/f0f4f8/000?text=Member+3"
+                alt="सदस्य ३"
+                class="member-photo w-24 h-24 mb-2"
+              />
+              <p class="text-sm font-semibold">सदस्य 3</p>
+            </div>
+            <div class="flex flex-col items-center">
+              <img
+                src="https://placehold.co/100x100/f0f4f8/000?text=Member+4"
+                alt="सदस्य ४"
+                class="member-photo w-24 h-24 mb-2"
+              />
+              <p class="text-sm font-semibold">सदस्य 4</p>
+            </div>
+            <div class="flex flex-col items-center">
+              <img
+                src="https://placehold.co/100x100/f0f4f8/000?text=Member+5"
+                alt="सदस्य ५"
+                class="member-photo w-24 h-24 mb-2"
+              />
+              <p class="text-sm font-semibold">सदस्य 5</p>
+            </div>
+            <div class="flex flex-col items-center">
+              <img
+                src="https://placehold.co/100x100/f0f4f8/000?text=Member+6"
+                alt="सदस्य ६"
+                class="member-photo w-24 h-24 mb-2"
+              />
+              <p class="text-sm font-semibold">सदस्य 6</p>
+            </div>
+            <div class="flex flex-col items-center">
+              <img
+                src="https://placehold.co/100x100/f0f4f8/000?text=Member+7"
+                alt="सदस्य ७"
+                class="member-photo w-24 h-24 mb-2"
+              />
+              <p class="text-sm font-semibold">सदस्य 7</p>
+            </div>
+            <div class="flex flex-col items-center">
+              <img
+                src="https://placehold.co/100x100/f0f4f8/000?text=Member+8"
+                alt="सदस्य ८"
+                class="member-photo w-24 h-24 mb-2"
+              />
+              <p class="text-sm font-semibold">सदस्य 8</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery Section -->
+      <section id="gallery" class="card p-8">
+        <h2 class="text-3xl font-bold text-center text-blue-800 mb-6">
+          छायाचित्र दालन
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Photo 1: Gram Sabha -->
+          <div class="relative overflow-hidden rounded-lg shadow-md group">
+            <img
+              src="https://placehold.co/600x400/bde0fe/000?text=Gram+Sabha"
+              alt="ग्रामसभा"
+              class="w-full h-auto rounded-lg transition-transform duration-300 transform group-hover:scale-105"
+            />
+            <div
+              class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-gray-900 to-transparent p-4 text-white"
+            >
+              <p class="text-lg font-semibold">ग्रामसभा आयोजन</p>
+            </div>
+          </div>
+          <!-- Photo 2: Tree Plantation -->
+          <div class="relative overflow-hidden rounded-lg shadow-md group">
+            <img
+              src="https://placehold.co/600x400/a2d2ff/000?text=Tree+Plantation+Drive"
+              alt="वृक्षारोपण कार्यक्रम"
+              class="w-full h-auto rounded-lg transition-transform duration-300 transform group-hover:scale-105"
+            />
+            <div
+              class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-gray-900 to-transparent p-4 text-white"
+            >
+              <p class="text-lg font-semibold">वृक्षारोपण कार्यक्रम</p>
+            </div>
+          </div>
+          <!-- Photo 3: Function -->
+          <div class="relative overflow-hidden rounded-lg shadow-md group">
+            <img
+              src="https://placehold.co/600x400/81c784/000?text=Village+Function"
+              alt="ग्रामपंचायत कार्यक्रम"
+              class="w-full h-auto rounded-lg transition-transform duration-300 transform group-hover:scale-105"
+            />
+            <div
+              class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-gray-900 to-transparent p-4 text-white"
+            >
+              <p class="text-lg font-semibold">ग्रामपंचायत कार्यक्रम</p>
+            </div>
+          </div>
+          <!-- Photo 4: Cleanliness Drive -->
+          <div class="relative overflow-hidden rounded-lg shadow-md group">
+            <img
+              src="https://placehold.co/600x400/c7e9b0/000?text=Cleanliness+Drive"
+              alt="स्वच्छता अभियान"
+              class="w-full h-auto rounded-lg transition-transform duration-300 transform group-hover:scale-105"
+            />
+            <div
+              class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-gray-900 to-transparent p-4 text-white"
+            >
+              <p class="text-lg font-semibold">स्वच्छता अभियान</p>
+            </div>
+          </div>
+          <!-- Photo 5: Children's Day -->
+          <div class="relative overflow-hidden rounded-lg shadow-md group">
+            <img
+              src="https://placehold.co/600x400/7a9e9f/000?text=Children's+Day"
+              alt="बाल दिन"
+              class="w-full h-auto rounded-lg transition-transform duration-300 transform group-hover:scale-105"
+            />
+            <div
+              class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-gray-900 to-transparent p-4 text-white"
+            >
+              <p class="text-lg font-semibold">बाल दिनाचे क्षण</p>
+            </div>
+          </div>
+          <!-- Photo 6: Women's Day -->
+          <div class="relative overflow-hidden rounded-lg shadow-md group">
+            <img
+              src="https://placehold.co/600x400/b0c4de/000?text=Women's+Day"
+              alt="महिला दिन"
+              class="w-full h-auto rounded-lg transition-transform duration-300 transform group-hover:scale-105"
+            />
+            <div
+              class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-gray-900 to-transparent p-4 text-white"
+            >
+              <p class="text-lg font-semibold">महिला दिनाचा कार्यक्रम</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section id="services" class="card p-8">
+        <h2 class="text-3xl font-bold text-center text-blue-800 mb-6">
+          लोकांसाठी सेवा
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Service 1 -->
+          <div
+            class="p-6 rounded-lg bg-blue-50 hover:bg-blue-100 transition-colors duration-300"
+          >
+            <h3 class="font-bold text-xl text-blue-700 mb-2">
+              जन्म, मृत्यू आणि विवाह नोंदणी
+            </h3>
+            <p class="text-gray-600">
+              गावातील जन्म, मृत्यू आणि विवाह यांची नोंदणी करून संबंधित दाखले
+              दिले जातात.
+            </p>
+          </div>
+          <!-- Service 2 -->
+          <div
+            class="p-6 rounded-lg bg-blue-50 hover:bg-blue-100 transition-colors duration-300"
+          >
+            <h3 class="font-bold text-xl text-blue-700 mb-2">
+              घरपट्टी आणि पाणीपट्टी वसुली
+            </h3>
+            <p class="text-gray-600">
+              ग्रामपंचायतीद्वारे घरपट्टी आणि पाणीपट्टीची वसुली केली जाते.
+            </p>
+          </div>
+          <!-- Service 3 -->
+          <div
+            class="p-6 rounded-lg bg-blue-50 hover:bg-blue-100 transition-colors duration-300"
+          >
+            <h3 class="font-bold text-xl text-blue-700 mb-2">
+              रस्ते आणि गटार बांधकाम
+            </h3>
+            <p class="text-gray-600">
+              गावांतर्गत रस्ते, गटारे आणि पाऊसपाणी निचरा व्यवस्थेची दुरुस्ती व
+              बांधकाम केली जाते.
+            </p>
+          </div>
+          <!-- Service 4 -->
+          <div
+            class="p-6 rounded-lg bg-blue-50 hover:bg-blue-100 transition-colors duration-300"
+          >
+            <h3 class="font-bold text-xl text-blue-700 mb-2">दाखले देणे</h3>
+            <p class="text-gray-600">
+              उत्पन्न दाखला, रहिवासी दाखला, नॉन क्रिमीलेअर दाखला, बांधकाम
+              परवानगी असे विविध प्रकारचे दाखले दिले जातात.
+            </p>
+          </div>
+          <!-- Service 5 -->
+          <div
+            class="p-6 rounded-lg bg-blue-50 hover:bg-blue-100 transition-colors duration-300"
+          >
+            <h3 class="font-bold text-xl text-blue-700 mb-2">
+              सार्वजनिक स्वच्छता
+            </h3>
+            <p class="text-gray-600">
+              गावातील सार्वजनिक जागांची स्वच्छता राखणे आणि कचरा व्यवस्थापन करणे.
+            </p>
+          </div>
+          <!-- Service 6 -->
+          <div
+            class="p-6 rounded-lg bg-blue-50 hover:bg-blue-100 transition-colors duration-300"
+          >
+            <h3 class="font-bold text-xl text-blue-700 mb-2">
+              वीज आणि पाणीपुरवठा
+            </h3>
+            <p class="text-gray-600">
+              सार्वजनिक ठिकाणी पथदिवे बसवणे आणि स्वच्छ पिण्याच्या पाण्याची
+              व्यवस्था करणे.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Schemes Section -->
+      <section id="schemes" class="p-8">
+        <h2 class="text-3xl font-bold text-center text-blue-800 mb-6">
+          शासकीय योजना
+        </h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- State Government Schemes -->
+          <div class="card p-6">
+            <h3 class="text-2xl font-bold text-blue-700 mb-4">
+              राज्य शासनाच्या योजना (महाराष्ट्र)
+            </h3>
+            <ul class="divide-y divide-gray-200">
+              <li class="scheme-item">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 text-green-500 mr-4 flex-shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M12 16L12 12" />
+                  <path d="M12 12l2 2" />
+                  <path d="M12 12l-2 2" />
+                </svg>
+                <div>
+                  <h4 class="font-semibold text-lg">
+                    उमेद - महाराष्ट्र राज्य ग्रामीण जीवनोन्नती अभियान
+                  </h4>
+                  <p class="text-sm text-gray-600">
+                    महिला स्वयं-सहाय्य गटांना प्रोत्साहन देऊन ग्रामीण गरिबीचे
+                    निर्मूलन करणे.
+                  </p>
+                </div>
+              </li>
+              <li class="scheme-item">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 text-green-500 mr-4 flex-shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M12 16L12 12" />
+                  <path d="M12 12l2 2" />
+                  <path d="M12 12l-2 2" />
+                </svg>
+                <div>
+                  <h4 class="font-semibold text-lg">
+                    मुख्यमंत्री सौर कृषी वाहिनी योजना
+                  </h4>
+                  <p class="text-sm text-gray-600">
+                    शेतकऱ्यांसाठी दिवसा वीज उपलब्ध करून देणे, सौर ऊर्जेला
+                    प्रोत्साहन देणे.
+                  </p>
+                </div>
+              </li>
+              <li class="scheme-item">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 text-green-500 mr-4 flex-shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M12 16L12 12" />
+                  <path d="M12 12l2 2" />
+                  <path d="M12 12l-2 2" />
+                </svg>
+                <div>
+                  <h4 class="font-semibold text-lg">
+                    जल जीवन मिशन (महाराष्ट्र)
+                  </h4>
+                  <p class="text-sm text-gray-600">
+                    गावातील प्रत्येक घरात नळाद्वारे शुद्ध पाणी पोहोचवणे.
+                  </p>
+                </div>
+              </li>
+              <li class="scheme-item">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 text-green-500 mr-4 flex-shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M12 16L12 12" />
+                  <path d="M12 12l2 2" />
+                  <path d="M12 12l-2 2" />
+                </svg>
+                <div>
+                  <h4 class="font-semibold text-lg">
+                    मागेल त्याला शेततळे योजना
+                  </h4>
+                  <p class="text-sm text-gray-600">
+                    शेतकऱ्याला पाण्याची सोय व्हावी यासाठी शेततळे खोदण्यासाठी
+                    अनुदान देणे.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Central Government Schemes -->
+          <div class="card p-6">
+            <h3 class="text-2xl font-bold text-blue-700 mb-4">
+              भारत सरकारच्या योजना
+            </h3>
+            <ul class="divide-y divide-gray-200">
+              <li class="scheme-item">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 text-indigo-500 mr-4 flex-shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M12 16L12 12" />
+                  <path d="M12 12l2 2" />
+                  <path d="M12 12l-2 2" />
+                </svg>
+                <div>
+                  <h4 class="font-semibold text-lg">
+                    प्रधानमंत्री आवास योजना (ग्रामीण)
+                  </h4>
+                  <p class="text-sm text-gray-600">
+                    ग्रामीण भागातील पात्र कुटुंबांना घर बांधण्यासाठी आर्थिक मदत.
+                  </p>
+                </div>
+              </li>
+              <li class="scheme-item">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 text-indigo-500 mr-4 flex-shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M12 16L12 12" />
+                  <path d="M12 12l2 2" />
+                  <path d="M12 12l-2 2" />
+                </svg>
+                <div>
+                  <h4 class="font-semibold text-lg">
+                    महात्मा गांधी राष्ट्रीय ग्रामीण रोजगार हमी योजना (MGNREGA)
+                  </h4>
+                  <p class="text-sm text-gray-600">
+                    ग्रामीण कुटुंबांना वर्षातून १०० दिवसांचा रोजगार उपलब्ध करून
+                    देणे.
+                  </p>
+                </div>
+              </li>
+              <li class="scheme-item">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 text-indigo-500 mr-4 flex-shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M12 16L12 12" />
+                  <path d="M12 12l2 2" />
+                  <path d="M12 12l-2 2" />
+                </svg>
+                <div>
+                  <h4 class="font-semibold text-lg">
+                    स्वच्छ भारत अभियान (ग्रामीण)
+                  </h4>
+                  <p class="text-sm text-gray-600">
+                    गावात स्वच्छता राखणे आणि शौचालये बांधण्यासाठी प्रोत्साहन.
+                  </p>
+                </div>
+              </li>
+              <li class="scheme-item">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 text-indigo-500 mr-4 flex-shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M12 16L12 12" />
+                  <path d="M12 12l2 2" />
+                  <path d="M12 12l-2 2" />
+                </svg>
+                <div>
+                  <h4 class="font-semibold text-lg">आयुष्मान भारत योजना</h4>
+                  <p class="text-sm text-gray-600">
+                    प्रत्येक पात्र कुटुंबाला प्रति वर्ष ₹५ लाख पर्यंतचे आरोग्य
+                    विमा कवच.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="card p-8 text-center">
+        <h2 class="text-3xl font-bold text-blue-800 mb-6">संपर्क साधा</h2>
+        <div class="prose max-w-none text-gray-700">
+          <p>
+            आपल्याला कोणत्याही प्रकारची मदत किंवा अधिक माहिती हवी असल्यास, कृपया
+            आमच्याशी संपर्क साधा.
+          </p>
+          <div class="mt-4 space-y-2">
+            <p class="text-lg">
+              <strong>पत्ता:</strong> ग्रामपंचायत कार्यालय,खोरस, तालुका
+              पालम,जिल्हा परभणी, महाराष्ट्र
+            </p>
+            <p class="text-lg"><strong>दूरध्वनी:</strong> +91 [0000000000]</p>
+            <p class="text-lg">
+              <strong>ईमेल:</strong> gpkhoras@grampanchayat.org
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-blue-800 text-white py-6 mt-12 shadow-inner">
+      <div class="container mx-auto text-center px-4">
+        <p>&copy; 2024 ग्रामपंचायत कार्यालय खोरस. सर्व हक्क राखीव.</p>
+        <p class="text-sm mt-2">वेबसाइट: तुमच्या सेवेसाठी समर्पित</p>
+      </div>
+    </footer>
+  </body>
+</html>
